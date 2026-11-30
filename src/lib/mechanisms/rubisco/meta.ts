@@ -233,6 +233,40 @@ export const meta: MechanismMeta = {
       },
     },
     {
+      // Kc, Ko and Γ* refitted on a Cc basis (Table I); gm(T) peaked Arrhenius
+      id: "bernacchi2002",
+      citation: "Bernacchi 2002",
+      year: 2002,
+      doi: "10.1104/pp.008250",
+      slug: "bernacchi2002",
+      choices: {
+        resolution: FVCB_CORE.resolution,
+        "rubp-dependence": FVCB_CORE.rubp,
+        oxygenation: FVCB_CORE.oxygenation,
+        "effector-inhibition": FVCB_CORE.inhibition,
+        "activation-and-activase": FVCB_CORE.activation,
+        "co2-at-the-active-site": "cc",
+        temperature: "arrhenius",
+      },
+    },
+    {
+      // Rubisco-limited rate with Bernacchi 2001 kinetics (Appendix 2A)
+      id: "bernacchi2003",
+      citation: "Bernacchi 2003",
+      year: 2003,
+      doi: "10.1046/j.0016-8025.2003.01050.x",
+      slug: "bernacchi2003",
+      choices: {
+        resolution: FVCB_CORE.resolution,
+        "rubp-dependence": FVCB_CORE.rubp,
+        oxygenation: FVCB_CORE.oxygenation,
+        "effector-inhibition": FVCB_CORE.inhibition,
+        "activation-and-activase": FVCB_CORE.activation,
+        "co2-at-the-active-site": FVCB_CORE.co2,
+        temperature: "arrhenius",
+      },
+    },
+    {
       id: "ethier2004",
       citation: "Ethier 2004",
       year: 2004,
@@ -357,6 +391,23 @@ export const meta: MechanismMeta = {
         "activation-and-activase": "activase",
         "co2-at-the-active-site": "cc",
         temperature: ["arrhenius", "peaked"],
+      },
+    },
+    {
+      // Γ* from Sc/o, lowered by glycine export (Eqn 12); Vo explicit (Eqn S4)
+      id: "busch2018",
+      citation: "Busch 2018",
+      year: 2018,
+      doi: "10.1038/s41477-017-0065-x",
+      slug: "busch2018",
+      choices: {
+        resolution: FVCB_CORE.resolution,
+        "rubp-dependence": FVCB_CORE.rubp,
+        oxygenation: [...FVCB_CORE.oxygenation, "specificity", "explicit-vo"],
+        "effector-inhibition": FVCB_CORE.inhibition,
+        "activation-and-activase": FVCB_CORE.activation,
+        "co2-at-the-active-site": FVCB_CORE.co2,
+        temperature: "none",
       },
     },
     {
