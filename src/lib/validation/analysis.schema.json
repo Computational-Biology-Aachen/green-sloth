@@ -482,9 +482,14 @@
     },
     "scenario": {
       "type": "object",
-      "description": "One simulation of a modified copy of the model; its columns are `<scenario>.<column>`.",
+      "description": "One simulation of a modified copy of the model; its columns are `<scenario>.<column>`. Without `simulate` / `stages` (and no analysis default) it is a pure prefix for `from`: one row at its final state.",
       "additionalProperties": false,
       "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Continue from the final state (time, variables, parameter values) of this scenario of the same analysis, after its `pre` runs and its `simulate` / `stages` (ADR 0016). Output times count on from its final time. No `edits`, no cycles."
+        },
         "parameters": {
           "type": "object",
           "additionalProperties": {
@@ -535,6 +540,14 @@
         "atol": {
           "type": "number"
         }
+      },
+      "dependentSchemas": {
+        "from": {
+          "not": {
+            "required": ["edits"]
+          },
+          "description": "Continuing needs the same model structure: no `edits` with `from` (ADR 0016)."
+        }
       }
     },
     "scan": {
@@ -543,6 +556,11 @@
       "required": ["over", "columns"],
       "additionalProperties": false,
       "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Continue from the final state (time, variables, parameter values) of this scenario of the same analysis, after its `pre` runs and its `simulate` / `stages` (ADR 0016). Output times count on from its final time. No `edits`, no cycles."
+        },
         "over": {
           "type": "object",
           "additionalProperties": {
@@ -633,6 +651,14 @@
         "allowFailure": {
           "type": "boolean",
           "description": "A failed point gives NaN instead of failing the analysis."
+        }
+      },
+      "dependentSchemas": {
+        "from": {
+          "not": {
+            "required": ["edits"]
+          },
+          "description": "Continuing needs the same model structure: no `edits` with `from` (ADR 0016)."
         }
       }
     },
