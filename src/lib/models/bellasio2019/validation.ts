@@ -1,4 +1,7 @@
-import { linspace, step } from "#lib/validation/helpers.js";
+import {
+  linspace,
+  step,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   LineSeries,
@@ -6,7 +9,7 @@ import type {
   Scan,
   TimeCourseSimulation,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const PPFD = [50, 75, 100, 150, 200, 500, 1000, 1500];
 const CA = [

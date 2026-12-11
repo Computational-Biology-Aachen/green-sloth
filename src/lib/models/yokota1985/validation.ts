@@ -1,5 +1,5 @@
-import { defaultGrid } from "#lib/validation/helpers.js";
-import type { Validation } from "#lib/validation/types.js";
+import { defaultGrid } from "@computational-biology-aachen/mxlweb-core/analysis";
+import type { Validation } from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const columns = ["glycolate", "glyoxylate", "glycine", "serine"];
 // Every variable, as the notebook's plot.lines(res.variables) draws them.

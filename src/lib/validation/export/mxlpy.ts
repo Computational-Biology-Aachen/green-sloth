@@ -7,9 +7,14 @@ import {
   type KineticModelBuilder,
   SteadyStateModelBuilder,
 } from "@computational-biology-aachen/mxlweb-core";
-import { isRef, parse, refs, toPython } from "../expr";
-import { scanX } from "../helpers";
-import { OPS } from "../ops";
+import {
+  isRef,
+  parse,
+  refs,
+  toPython,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
+import { scanX } from "@computational-biology-aachen/mxlweb-core/analysis";
+import { OPS } from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   Annotation,
   LinePlot,
@@ -26,7 +31,7 @@ import type {
   ScenarioValue,
   Simulation,
   Validation,
-} from "../types";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const str = JSON.stringify;
 
@@ -127,6 +132,18 @@ const modelWith = (edits: ModelEdit[] | undefined) =>
 const stepRows = (steps: ProtocolStep[]) =>
   `[${steps.map((s) => `(${s.duration}, ${literal(s.set)})`).join(", ")}]`;
 
+/** A protocol's steps; the notebook export needs numeric durations. */
+function numericSteps(sim: ProtocolSimulation): ProtocolStep[] {
+  return sim.steps.map((step) => {
+    if (typeof step.duration !== "number") {
+      throw new Error(
+        `The MxlPy notebook export needs numeric step durations, not "${step.duration}"`,
+      );
+    }
+    return step as ProtocolStep;
+  });
+}
+
 /**
  * The `simulate_protocol` calls of a protocol, as `(steps, points)` pairs. A
  * protocol table holds one value per step, so steps setting other parameters,
@@ -137,8 +154,9 @@ function protocolRuns(sim: ProtocolSimulation): string {
   const signature = (s: ProtocolStep) =>
     `${s.points ?? perStep}|${Object.keys(s.set).join()}`;
   const runs: ProtocolStep[][] = [];
-  sim.steps.forEach((step, i) => {
-    if (i > 0 && signature(step) === signature(sim.steps[i - 1])) {
+  const steps = numericSteps(sim);
+  steps.forEach((step, i) => {
+    if (i > 0 && signature(step) === signature(steps[i - 1])) {
       runs[runs.length - 1].push(step);
     } else {
       runs.push([step]);
@@ -176,7 +194,7 @@ function simSpec(sim: Simulation): string {
   if (sim.kind === "steadyState") return `(${kind},)`;
   if (sim.kind === "timeCourse") return `(${kind}, ${pyArray(sim.tEval)})`;
   if (sim.tEval) {
-    return `(${kind}, ${stepRows(sim.steps)}, ${pyArray(sim.tEval)})`;
+    return `(${kind}, ${stepRows(numericSteps(sim))}, ${pyArray(sim.tEval)})`;
   }
   return `(${kind}, ${protocolRuns(sim)})`;
 }
@@ -254,7 +272,7 @@ function scenarioEntries(
     }
     entries.push(...runEntries(sim));
     if (withProtocols && sim.kind === "protocol") {
-      entries.push(`"protocol": ${stepRows(sim.steps)}`);
+      entries.push(`"protocol": ${stepRows(numericSteps(sim))}`);
     }
   }
   return entries;

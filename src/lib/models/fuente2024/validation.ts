@@ -1,4 +1,7 @@
-import { defaultGrid, linspace } from "#lib/validation/helpers.js";
+import {
+  defaultGrid,
+  linspace,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   LineSeries,
@@ -7,7 +10,7 @@ import type {
   PreRun,
   Scenario,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 // MxlPy's `simulate(t_end)` returns every solver step, which draws smooth
 // curves; a fine grid does the same here. It keeps the default grid's times,

@@ -2,11 +2,16 @@ import {
   compileModelNode,
   loadRadauNode,
 } from "@computational-biology-aachen/mxlweb-core/backends/wasm/node";
-import { simulate } from "@computational-biology-aachen/mxlweb-core/backends/wasm/simulate";
-import type { Simulate } from "../../src/lib/validation/run";
+import { runTree } from "@computational-biology-aachen/mxlweb-core/backends/wasm/opTree";
+import {
+  wasmExecutor,
+  type Executor,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
-/** The real WASM backend, headless. One module runs one simulation at a time. */
-export async function nodeSimulate(): Promise<Simulate> {
+/** The C op-tree executor on the real WASM backend, headless. */
+export async function nodeExecutor(): Promise<Executor> {
   const mod = await loadRadauNode();
-  return (req) => simulate(mod, req, (wat) => compileModelNode(wat, mod));
+  return wasmExecutor((req) =>
+    runTree(mod, req, (wat) => compileModelNode(wat, mod)),
+  );
 }

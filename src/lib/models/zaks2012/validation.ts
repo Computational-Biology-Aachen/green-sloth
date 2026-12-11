@@ -1,4 +1,7 @@
-import type { ProtocolStep, Validation } from "#lib/validation/types.js";
+import type {
+  ProtocolStep,
+  Validation,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const MEASURE = 0.001;
 const SATURATING = 7000;

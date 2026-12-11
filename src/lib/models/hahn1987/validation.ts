@@ -1,10 +1,10 @@
-import { linspace } from "#lib/validation/helpers.js";
+import { linspace } from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   Plot,
   Scenario,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const POINTS = 10001;
 const course = (tEnd: number) =>

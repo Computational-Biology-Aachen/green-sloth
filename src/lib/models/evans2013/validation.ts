@@ -1,5 +1,8 @@
-import { linspace } from "#lib/validation/helpers.js";
-import type { GoldenSeries, Validation } from "#lib/validation/types.js";
+import { linspace } from "@computational-biology-aachen/mxlweb-core/analysis";
+import type {
+  GoldenSeries,
+  Validation,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 /**
  * Fig 7 is the paper's only model output: Eqns 13–17 with the constants of the

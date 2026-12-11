@@ -1,11 +1,14 @@
-import { linspace, step } from "#lib/validation/helpers.js";
+import {
+  linspace,
+  step,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   LinePlot,
   Plot,
   Scenario,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 type Genotype = {
   parameters: Record<string, number>;

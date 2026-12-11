@@ -9,12 +9,15 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import schema from "../src/lib/validation/analysis.schema.json";
 import { nodeFromJson } from "@computational-biology-aachen/mxlweb-core/mathml";
-import { evaluate, parse } from "../src/lib/validation/expr";
+import {
+  evaluate,
+  parse,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import {
   modelKind,
   toAnalysisDocument,
 } from "../src/lib/validation/export/analysis";
-import type { Validation } from "../src/lib/validation/types";
+import type { Validation } from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const MODELS = fileURLToPath(new URL("../src/lib/models", import.meta.url));
 const SCHEMAS = fileURLToPath(
@@ -43,6 +46,48 @@ describe.each(slugs)("%s", (slug) => {
     validate(doc);
     expect(validate.errors ?? []).toEqual([]);
   });
+});
+
+it("writes expression step durations as trees, as spec_version 0.2", () => {
+  const validation = {
+    id: "moving",
+    title: "Moving switch time",
+    scenarios: {
+      s: {
+        simulate: {
+          kind: "protocol",
+          steps: [
+            { duration: 1, set: { k: 2 } },
+            { duration: "2 * param.k", set: {} },
+          ],
+        },
+      },
+    },
+    plots: [],
+  } as unknown as Validation;
+  const doc = toAnalysisDocument("m", "kinetic", [validation]) as {
+    spec_version: string;
+    analyses: { scenarios: { s: { simulate: { steps: unknown[] } } } }[];
+  };
+  expect(doc.spec_version).toBe("0.2");
+  const [, step] = doc.analyses[0].scenarios.s.simulate.steps as {
+    duration: unknown;
+  }[];
+  expect(step.duration).toEqual(parse("2 * param.k").toJson());
+  validate(doc);
+  expect(validate.errors ?? []).toEqual([]);
+  // numeric durations only: the document stays 0.1
+  const plain = structuredClone(validation) as unknown as {
+    scenarios: { s: { simulate: { steps: { duration: unknown }[] } } };
+  };
+  plain.scenarios.s.simulate.steps[1].duration = 3;
+  expect(
+    (
+      toAnalysisDocument("m", "kinetic", [plain as unknown as Validation]) as {
+        spec_version: string;
+      }
+    ).spec_version,
+  ).toBe("0.1");
 });
 
 describe.runIf(hasSchemas)("mxl-schemas", () => {

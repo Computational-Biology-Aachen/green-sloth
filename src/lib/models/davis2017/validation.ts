@@ -1,4 +1,8 @@
-import { linspace, repeat, step } from "#lib/validation/helpers.js";
+import {
+  linspace,
+  repeat,
+  step,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   LinePlot,
@@ -7,7 +11,7 @@ import type {
   Plot,
   ProtocolStep,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const ZEROED = {
   P700_ox: 0,

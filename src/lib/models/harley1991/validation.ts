@@ -1,11 +1,11 @@
-import { linspace } from "#lib/validation/helpers.js";
+import { linspace } from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   LinePlot,
   LineSeries,
   Scan,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 /**
  * Figs 1–5, all of the paper's figures. Figs 1 and 2 are the model fits to

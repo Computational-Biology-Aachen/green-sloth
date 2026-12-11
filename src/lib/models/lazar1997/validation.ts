@@ -1,4 +1,4 @@
-import { linspace } from "#lib/validation/helpers.js";
+import { linspace } from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   Annotation,
   Collect,
@@ -8,7 +8,7 @@ import type {
   Plot,
   Scenario,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const course = {
   kind: "timeCourse",

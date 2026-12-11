@@ -1,11 +1,11 @@
-import { step } from "#lib/validation/helpers.js";
+import { step } from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   PreRun,
   ProtocolStep,
   Scenario,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 /** The "Minn" leaf; the model's defaults are the "Eiko" one. */
 const MINN = {

@@ -1,5 +1,5 @@
-import { linspace } from "#lib/validation/helpers.js";
-import type { Validation } from "#lib/validation/types.js";
+import { linspace } from "@computational-biology-aachen/mxlweb-core/analysis";
+import type { Validation } from "@computational-biology-aachen/mxlweb-core/analysis";
 
 /** Reconstructed from the printed Figure 3; only used for this validation. */
 const figure3 = {

@@ -1,11 +1,11 @@
-import { linspace } from "#lib/validation/helpers.js";
+import { linspace } from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   Annotation,
   GoldenSeries,
   LineSeries,
   Scan,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 /**
  * Figs 9.2 and 9.4–9.7, the chapter's figures with model lines. Fig 9.1 is a

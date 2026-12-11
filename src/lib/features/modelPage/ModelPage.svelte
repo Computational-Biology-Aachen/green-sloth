@@ -6,7 +6,7 @@
   import Validation from "#lib/components/Validation.svelte";
   import { buildModel } from "#lib/loadModel.js";
   import { toMxlpyNotebook } from "#lib/validation/export/mxlpy.js";
-  import type { Validation as ValidationSpec } from "#lib/validation/types.js";
+  import type { Validation as ValidationSpec } from "@computational-biology-aachen/mxlweb-core/analysis";
   import SSModelTables from "#lib/components/SSModelTables.svelte";
   import InfoButton from "#lib/components/InfoButton.svelte";
   import { mdPlugins } from "#lib/markdown.js";

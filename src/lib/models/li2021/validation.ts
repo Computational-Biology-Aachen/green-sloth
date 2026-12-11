@@ -1,4 +1,7 @@
-import { linspace, step } from "#lib/validation/helpers.js";
+import {
+  linspace,
+  step,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   Collect,
   GoldenSeries,
@@ -10,7 +13,7 @@ import type {
   Scan,
   Scenario,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const GENOTYPES: Record<string, Record<string, number>> = {
   wt: {},

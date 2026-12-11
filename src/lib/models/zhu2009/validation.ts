@@ -1,4 +1,7 @@
-import { defaultGrid, linspace } from "#lib/validation/helpers.js";
+import {
+  defaultGrid,
+  linspace,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   Annotation,
   GoldenSeries,
@@ -6,7 +9,7 @@ import type {
   LineSeries,
   Plot,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const COLUMNS = ["RuBP", "PGA", "DPGA", "Ru5P"];
 const percent = [50, 100, 150, 200, 250, 300];

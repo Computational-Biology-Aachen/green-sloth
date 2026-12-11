@@ -1,5 +1,9 @@
-import { linspace } from "#lib/validation/helpers.js";
-import type { GoldenSeries, Scan, Validation } from "#lib/validation/types.js";
+import { linspace } from "@computational-biology-aachen/mxlweb-core/analysis";
+import type {
+  GoldenSeries,
+  Scan,
+  Validation,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import lights from "./lights.json";
 
 /**

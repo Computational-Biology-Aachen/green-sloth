@@ -4,7 +4,7 @@ import type {
   ProtocolStep,
   Scenario,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import forcing from "./assets/validation-forcing.json";
 
 const GENOTYPES = ["col", "npq1", "npq4", "rca2", "rwt43", "spsa"] as const;

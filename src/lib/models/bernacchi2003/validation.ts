@@ -1,9 +1,9 @@
-import { linspace } from "#lib/validation/helpers.js";
+import { linspace } from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   LineSeries,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 /**
  * Figs 2–4: the per-growth-temperature fits of Tables 1 and 2. Fig 1 and Fig

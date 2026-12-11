@@ -4,11 +4,12 @@ import type { KineticModelBuilder } from "@computational-biology-aachen/mxlweb-c
 import { beforeAll, describe, expect, it } from "vitest";
 import {
   compareValidation,
+  runValidation,
+  type Executor,
   type GoldenFile,
-} from "../src/lib/validation/compare";
-import { runValidation, type Simulate } from "../src/lib/validation/run";
-import type { Validation } from "../src/lib/validation/types";
-import { nodeSimulate } from "./support/simulate";
+  type Validation,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
+import { nodeExecutor } from "./support/simulate";
 
 // Slow: simulates every figure. VALIDATE_MODELS picks the models to run
 // (scripts/validation-affected.ts); plain "npm test" sets none.
@@ -23,9 +24,9 @@ const slugs = readdirSync(MODELS).filter(
 );
 const TIMEOUT_MS = Number(process.env.VALIDATE_TIMEOUT_MS ?? 600_000);
 
-let simulate: Simulate;
+let executor: Executor;
 beforeAll(async () => {
-  simulate = await nodeSimulate();
+  executor = await nodeExecutor();
 });
 
 describe.runIf(slugs.length > 0).each(slugs)("%s validation", (slug) => {
@@ -43,7 +44,7 @@ describe.runIf(slugs.length > 0).each(slugs)("%s validation", (slug) => {
     const failed: string[] = [];
     for (const validation of validations) {
       const started = Date.now();
-      const result = await runValidation(validation, initModel(), simulate);
+      const result = await runValidation(validation, initModel(), executor);
       const rows = compareValidation(validation, result, golden);
       console.log(
         `${slug}/${validation.id}: ${(Date.now() - started) / 1000}s`,

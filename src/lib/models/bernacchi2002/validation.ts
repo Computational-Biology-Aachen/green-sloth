@@ -1,10 +1,10 @@
-import { linspace } from "#lib/validation/helpers.js";
+import { linspace } from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   LinePlot,
   LineSeries,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 /**
  * Figs 1 and 2: the functions of Table I (and, in Fig 2b,c, Bernacchi et al.

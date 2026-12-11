@@ -13,7 +13,7 @@ import {
   type ModelBuilderBase,
 } from "@computational-biology-aachen/mxlweb-core";
 import type { JsonNode } from "@computational-biology-aachen/mxlweb-core/mathml";
-import { parse } from "../expr";
+import { parse } from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   ModelEdit,
   Plot,
@@ -21,7 +21,7 @@ import type {
   Scenario,
   ScenarioValue,
   Validation,
-} from "../types";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 export const ANALYSIS_SCHEMA_URL =
   "https://raw.githubusercontent.com/Computational-Biology-Aachen/mxl-schemas/main/v0/analysis.schema.json";
@@ -162,17 +162,44 @@ export function treeify({ columns: _layout, ...v }: Validation): object {
   };
 }
 
+/**
+ * Replaces every protocol step's expression duration (`ExpressionStep`)
+ * below `node` by its tree; whether there was one (spec_version 0.2).
+ */
+function treeifyDurations(node: unknown): boolean {
+  if (Array.isArray(node)) {
+    return node.map(treeifyDurations).some(Boolean);
+  }
+  if (node === null || typeof node !== "object") return false;
+  const o = node as Record<string, unknown>;
+  let found = false;
+  if (Array.isArray(o.steps)) {
+    for (const step of o.steps as Record<string, unknown>[]) {
+      if (typeof step.duration === "string") {
+        step.duration = tree(step.duration);
+        found = true;
+      }
+    }
+  }
+  for (const v of Object.values(o)) found = treeifyDurations(v) || found;
+  return found;
+}
+
 export function toAnalysisDocument(
   modelId: string,
   kind: ModelKind,
   validations: Validation[],
 ): object {
+  // Through JSON, as a file would hold them: drops `undefined` fields.
+  const analyses = JSON.parse(
+    JSON.stringify(validations.map(treeify)),
+  ) as unknown;
   return {
     $schema: ANALYSIS_SCHEMA_URL,
-    spec_version: "0.1",
+    // 0.2 only where it's needed: expression step durations
+    spec_version: treeifyDurations(analyses) ? "0.2" : "0.1",
     kind: "analysis",
     model: { model_id: modelId, kind },
-    // Through JSON, as a file would hold them: drops `undefined` fields.
-    analyses: JSON.parse(JSON.stringify(validations.map(treeify))) as unknown,
+    analyses,
   };
 }

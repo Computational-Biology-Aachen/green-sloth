@@ -8,7 +8,7 @@
   lang="ts"
   module
 >
-  import type { ValidationResult as Result } from "../validation/run";
+  import type { ValidationResult as Result } from "@computational-biology-aachen/mxlweb-core/analysis";
 
   // Finished figures of the model shown last; outlives the component, which the
   // page's tabs unmount. One model at a time keeps it small.
@@ -36,20 +36,19 @@
     createValidationPool,
     type ValidationPool,
   } from "../validation/browser";
-  import { decimate } from "../validation/decimate";
-  import { expandScans } from "../validation/helpers";
   import {
+    decimate,
+    expandScans,
     runValidation,
+    wasmExecutor,
+    type LinePlot,
+    type Plot,
+    type Rule,
+    type SeriesStyle,
+    type Validation,
     type ValidationModel,
     type ValidationResult,
-  } from "../validation/run";
-  import type {
-    LinePlot,
-    Plot,
-    Rule,
-    SeriesStyle,
-    Validation,
-  } from "../validation/types";
+  } from "@computational-biology-aachen/mxlweb-core/analysis";
 
   let {
     slug,
@@ -137,7 +136,7 @@
       const result = await runValidation(
         v,
         await freshModel(),
-        active.simulate,
+        wasmExecutor(active.runTree),
         {
           concurrency: active.concurrency,
           onProgress: (done, total) => {

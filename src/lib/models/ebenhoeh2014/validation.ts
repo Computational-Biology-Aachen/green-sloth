@@ -1,5 +1,12 @@
-import { linspace, repeat, step } from "#lib/validation/helpers.js";
-import type { Scenario, Validation } from "#lib/validation/types.js";
+import {
+  linspace,
+  repeat,
+  step,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
+import type {
+  Scenario,
+  Validation,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const FLASH = 0.8;
 const FLASH_PPFD = 5e4;

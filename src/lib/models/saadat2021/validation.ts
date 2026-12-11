@@ -1,10 +1,14 @@
-import { linspace, repeat, step } from "#lib/validation/helpers.js";
+import {
+  linspace,
+  repeat,
+  step,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 import type {
   GoldenSeries,
   LineSeries,
   Mca,
   Validation,
-} from "#lib/validation/types.js";
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const PULSE = 5000;
 const period = (light: number) => [

@@ -1,5 +1,11 @@
-import { step, sweep } from "#lib/validation/helpers.js";
-import type { GoldenSeries, Validation } from "#lib/validation/types.js";
+import {
+  step,
+  sweep,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
+import type {
+  GoldenSeries,
+  Validation,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const intensities = [20, 50, 100, 150, 200];
 const id = (i: number) => `pfd${i}`;

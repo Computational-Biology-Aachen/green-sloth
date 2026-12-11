@@ -13,8 +13,8 @@
     },
     "spec_version": {
       "type": "string",
-      "enum": ["0.1"],
-      "description": "Version of the analysis format (pre-1.0: a minor bump may break, see ADR 0011). Expressions are stored as node trees (ADR 0014)."
+      "enum": ["0.1", "0.2"],
+      "description": "Version of the analysis format (pre-1.0: a minor bump may break, see ADR 0011). Expressions are stored as node trees (ADR 0014). 0.2 adds expression step durations; every 0.1 document is a valid 0.2 document."
     },
     "kind": {
       "type": "string",
@@ -270,8 +270,16 @@
       "additionalProperties": false,
       "properties": {
         "duration": {
-          "type": "number",
-          "exclusiveMinimum": 0
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "$ref": "#/$defs/expression"
+            }
+          ],
+          "description": "The step's length: a number, or (spec_version 0.2) an expression over `param.<id>` evaluated against the model's parameter values, not the scenario's (a duration may not read a parameter its scenario chain sets). It must evaluate to a positive number; a fit may differentiate it (moving switch times)."
         },
         "set": {
           "type": "object",

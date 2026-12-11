@@ -1,5 +1,8 @@
-import { defaultGrid, linspace } from "#lib/validation/helpers.js";
-import type { Validation } from "#lib/validation/types.js";
+import {
+  defaultGrid,
+  linspace,
+} from "@computational-biology-aachen/mxlweb-core/analysis";
+import type { Validation } from "@computational-biology-aachen/mxlweb-core/analysis";
 
 const ELASTICITY_REACTIONS = [
   "rubisco_carboxylase",
