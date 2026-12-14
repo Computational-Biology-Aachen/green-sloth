@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { resolve } from "$app/paths";
-  import { page } from "$app/state";
   import { models } from "#lib/models.js";
   import { fuzzyMatch } from "#lib/utils.js";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
   import {
     Accordion,
     ButtonTab,
@@ -13,8 +13,8 @@
 
   import CardModel from "#lib/components/CardModel.svelte";
   import PhotosynthesisScheme from "#lib/components/PhotosynthesisScheme.svelte";
-  import { onMount } from "svelte";
   import { ORGANISM_GROUPS, PARTS } from "#lib/tags.js";
+  import { onMount } from "svelte";
 
   // Optional per-model scheme image, co-located in src/lib/models/<slug>/.
   const schemeModules = import.meta.glob(
@@ -33,8 +33,9 @@
     }),
   );
 
-  // A model is "validated" once it has at least one paper-reproduction figure
-  // co-located in src/lib/models/<slug>/figs/ — same rule as ModelPage.svelte.
+  // A model is validated once src/lib/models/<slug>/figs/ holds at least one
+  // paper-reproduction figure (same rule as ModelPage.svelte) and a human has
+  // reviewed it (its meta has no `reviewed: false`); see `isValidated`.
   const modelFigs = import.meta.glob(
     "/src/lib/models/*/figs/*.{png,jpg,svg,jpeg}",
     {
@@ -42,7 +43,7 @@
     },
   ) as Record<string, unknown>;
 
-  const validatedSlugs = new Set(
+  const slugsWithFigs = new Set(
     Object.keys(modelFigs).flatMap((path) => {
       const slug = path.match(/\/models\/([^/]+)\/figs\//)?.[1];
       return slug ? [slug] : [];
@@ -101,19 +102,11 @@
   let filterInput = $state<HTMLInputElement>();
 
   type Validation = "all" | "validated" | "unvalidated";
-  let validation = $state<Validation>("all");
+  let validation = $state<Validation>("validated");
   const validationOptions: Array<{ value: Validation; label: string }> = [
     { value: "all", label: "All" },
     { value: "validated", label: "Validated" },
     { value: "unvalidated", label: "Unvalidated" },
-  ];
-
-  type Review = "all" | "reviewed" | "unreviewed";
-  let review = $state<Review>("all");
-  const reviewOptions: Array<{ value: Review; label: string }> = [
-    { value: "all", label: "All" },
-    { value: "reviewed", label: "Reviewed" },
-    { value: "unreviewed", label: "Unreviewed" },
   ];
 
   // "/" focuses the model filter when the user isn't typing into a field.
@@ -153,7 +146,6 @@
     active = {};
     query = "";
     validation = "all";
-    review = "all";
   }
 
   const activeChips = $derived(
@@ -184,12 +176,9 @@
   const filtered = $derived(
     Object.entries(models).filter(([slug, info]) => {
       if (!fuzzyMatch(info.title, query)) return false;
-      if (validation === "validated" && !validatedSlugs.has(slug)) return false;
-      if (validation === "unvalidated" && validatedSlugs.has(slug))
-        return false;
-      const unreviewed = info.reviewed === false;
-      if (review === "reviewed" && unreviewed) return false;
-      if (review === "unreviewed" && !unreviewed) return false;
+      const isValidated = slugsWithFigs.has(slug) && info.reviewed !== false;
+      if (validation === "validated" && !isValidated) return false;
+      if (validation === "unvalidated" && isValidated) return false;
       for (const [cat, sel] of Object.entries(active)) {
         if (sel.size === 0) continue;
         // `cat` is a dynamic facet category built from Tags at runtime, not
@@ -318,21 +307,6 @@
             selected={validation === value}
             aria-pressed={validation === value}
             onclick={() => (validation = value)}
-          >
-            {label}
-          </ButtonTab>
-        {/each}
-      </div>
-      <div
-        class="validation-toggle"
-        role="group"
-        aria-label="Filter by review status"
-      >
-        {#each reviewOptions as { value, label } (value)}
-          <ButtonTab
-            selected={review === value}
-            aria-pressed={review === value}
-            onclick={() => (review = value)}
           >
             {label}
           </ButtonTab>
