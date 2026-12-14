@@ -27,8 +27,10 @@
 <SectionHeader width="narrow">
   <a
     class="crumb"
-    href={resolve("/mechanisms")}>← Mechanism Atlas</a
+    href={resolve("/mechanisms")}
   >
+    ← Mechanism Atlas
+  </a>
   <H1 color="light">{meta.title}</H1>
   <Text color="on-primary">{meta.summary}</Text>
 </SectionHeader>

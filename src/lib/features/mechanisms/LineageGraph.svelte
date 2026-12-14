@@ -149,8 +149,10 @@
       <text
         class="lane-label"
         x="8"
-        y={AXIS_H + i * LANE_H + LANE_H / 2}>{lane.label}</text
+        y={AXIS_H + i * LANE_H + LANE_H / 2}
       >
+        {lane.label}
+      </text>
     {/each}
 
     {#each layout.ticks as year (year)}
@@ -164,8 +166,10 @@
       <text
         class="tick-label"
         x={layout.xOf(year)}
-        y={AXIS_H - 10}>{year}</text
+        y={AXIS_H - 10}
       >
+        {year}
+      </text>
     {/each}
 
     {#each layout.edges as e (e.id)}
@@ -189,11 +193,9 @@
         onfocus={() => (focused = n.row.id)}
         onblur={() => (focused = null)}
       >
-        <title
-          >{n.row.citation}{n.row.slug
-            ? " (explore in green-sloth)"
-            : ""}</title
-        >
+        <title>
+          {n.row.citation}{n.row.slug ? " (explore in green-sloth)" : ""}
+        </title>
         <rect
           x={n.x}
           y={n.y}
@@ -203,8 +205,10 @@
         />
         <text
           x={n.x + NODE_W / 2}
-          y={n.y + NODE_H / 2}>{n.row.citation}</text
+          y={n.y + NODE_H / 2}
         >
+          {n.row.citation}
+        </text>
       </a>
     {/each}
   </svg>

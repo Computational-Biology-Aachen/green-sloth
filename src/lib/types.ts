@@ -152,6 +152,8 @@ export interface ModelMeta {
   DOI?: string;
   license: string;
   journal: string;
+  /** `false` while no human has reviewed the implementation; omitted → reviewed. */
+  reviewed?: boolean;
   tags: Tags;
   /** Analyses auto-run on the model's dashboard. */
   analyses: ModelAnalysis[];

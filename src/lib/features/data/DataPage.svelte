@@ -133,15 +133,19 @@
               class="axis-label"
               x="170"
               y="194"
-              text-anchor="middle">{exp.xLabel}</text
+              text-anchor="middle"
             >
+              {exp.xLabel}
+            </text>
             <text
               class="axis-label"
               x="12"
               y="95"
               text-anchor="middle"
-              transform="rotate(-90 12 95)">{exp.yLabel}</text
+              transform="rotate(-90 12 95)"
             >
+              {exp.yLabel}
+            </text>
             {@render curve(exp.tag)}
           </svg>
         </div>

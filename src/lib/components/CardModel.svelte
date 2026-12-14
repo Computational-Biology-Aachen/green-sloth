@@ -16,6 +16,8 @@
   - `parts?: Part[]`
     Parts of photosynthesis the model covers; without `image` they are shown
     highlighted on the photosynthesis scheme. Without either, a placeholder.
+  - `unreviewed?: boolean`
+    Shows a "Not reviewed" badge: no human has reviewed the model yet.
   - `styleVars?: { mediaHeight?: string; fallbackIconSize?: string }`
     Optional overrides for CSS custom properties.
 
@@ -36,6 +38,7 @@
     image,
     parts = [],
     license,
+    unreviewed = false,
     styleVars = {},
   }: {
     name: string;
@@ -43,6 +46,7 @@
     image?: string;
     parts?: readonly Part[];
     license?: string;
+    unreviewed?: boolean;
     styleVars?: {
       mediaHeight?: string;
       fallbackIconSize?: string;
@@ -83,6 +87,9 @@
     {/if}
     <!-- The license credits the scheme image, so it has nothing to say
          about our own photosynthesis scheme. -->
+    {#if unreviewed}
+      <span class="unreviewed">Not reviewed</span>
+    {/if}
     {#if license && image}
       <span class="copyright">
         {license}
@@ -174,6 +181,19 @@
     padding: 0.75rem 1rem;
     font-weight: var(--weight-medium);
     font-size: var(--text-sm);
+  }
+
+  .unreviewed {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    padding: 2px 8px;
+    pointer-events: none;
+    color: var(--slate);
+    font-weight: var(--weight-semibold);
+    font-size: var(--text-callout);
   }
 
   .copyright {

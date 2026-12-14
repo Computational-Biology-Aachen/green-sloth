@@ -302,26 +302,26 @@ export const meta: ModelMeta = {
   <Pre>{metaTs}</Pre>
 
   <H2>3. The Description</H2>
-  <Text
-    ><Code>model.md</Code> — Short description/summary of the model and what it describes.</Text
-  >
+  <Text>
+    <Code>model.md</Code> — Short description/summary of the model and what it describes.
+  </Text>
   <textarea
     class="file"
     rows="5"
     aria-label="model.md"
     bind:value={modelMd}></textarea>
-  <Text
-    ><Code>comment.md</Code> (Optional) — Short comment on the model implementation.</Text
-  >
+  <Text>
+    <Code>comment.md</Code> (Optional) — Short comment on the model implementation.
+  </Text>
   <textarea
     class="file"
     rows="2"
     aria-label="comment.md (optional)"
     bind:value={commentMd}></textarea>
-  <Text
-    ><Code>scheme.svg</Code> (Optional) — Model Scheme in an <Code>svg</Code> format.
-    Please paste the SVG code here. If it works, a preview will be shown.</Text
-  >
+  <Text>
+    <Code>scheme.svg</Code> (Optional) — Model Scheme in an <Code>svg</Code> format.
+    Please paste the SVG code here. If it works, a preview will be shown.
+  </Text>
   <textarea
     class="file"
     rows="4"
@@ -348,10 +348,10 @@ export const meta: ModelMeta = {
     rows="2"
     aria-label="curatornotes.md (optional)"
     bind:value={curatorNotesMd}></textarea>
-  <Text
-    ><Code>curatornotes.md</Code> (Optional) — A short note on the model validation
-    by the recreation of the publication figures.</Text
-  >
+  <Text>
+    <Code>curatornotes.md</Code> (Optional) — A short note on the model validation
+    by the recreation of the publication figures.
+  </Text>
 
   <H2>5. Submit</H2>
   <Text>
@@ -392,9 +392,9 @@ export const meta: ModelMeta = {
     </Button>
   </div>
   {#if !ready}
-    <Text
-      >Add a valid model, a slug, a title and a description to continue.</Text
-    >
+    <Text>
+      Add a valid model, a slug, a title and a description to continue.
+    </Text>
   {/if}
 </Section>
 

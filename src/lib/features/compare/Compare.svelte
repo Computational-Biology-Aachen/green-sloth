@@ -322,16 +322,16 @@
       <thead>
         <tr>
           <th><Bold>Category</Bold></th>
-          <th class="num"
-            ><Link href={resolve("/models/[slug]", { slug: slugA })}
-              >{titleA}</Link
-            ></th
-          >
-          <th class="num"
-            ><Link href={resolve("/models/[slug]", { slug: slugB })}
-              >{titleB}</Link
-            ></th
-          >
+          <th class="num">
+            <Link href={resolve("/models/[slug]", { slug: slugA })}>
+              {titleA}
+            </Link>
+          </th>
+          <th class="num">
+            <Link href={resolve("/models/[slug]", { slug: slugB })}>
+              {titleB}
+            </Link>
+          </th>
           <th class="num">Shared</th>
         </tr>
       </thead>
@@ -368,9 +368,9 @@
     <div class="buckets">
       <div class="bucket">
         <p class="bucket-head">
-          Only in <Link href={resolve("/models/[slug]", { slug: slugA })}
-            >{titleA}</Link
-          > ({detail.bucket.aOnly.length})
+          Only in <Link href={resolve("/models/[slug]", { slug: slugA })}>
+            {titleA}
+          </Link> ({detail.bucket.aOnly.length})
         </p>
         <ul>
           {#each filtered(detail.bucket.aOnly, queries[detail.key], (id) => id) as id (id)}
@@ -397,9 +397,9 @@
       </div>
       <div class="bucket">
         <p class="bucket-head">
-          Only in <Link href={resolve("/models/[slug]", { slug: slugB })}
-            >{titleB}</Link
-          > ({detail.bucket.bOnly.length})
+          Only in <Link href={resolve("/models/[slug]", { slug: slugB })}>
+            {titleB}
+          </Link> ({detail.bucket.bOnly.length})
         </p>
         <ul>
           {#each filtered(detail.bucket.bOnly, queries[detail.key], (id) => id) as id (id)}
@@ -453,8 +453,9 @@
                   <td
                     class="num"
                     class:differs={row.valueDiffers}
-                    >{side ? formatValue(side.value) : "—"}</td
                   >
+                    {side ? formatValue(side.value) : "—"}
+                  </td>
                   <td
                     class="unit"
                     class:differs={row.unitDiffers}
@@ -474,8 +475,10 @@
               <tr>
                 <td
                   colspan="5"
-                  class="empty">No matching parameters.</td
+                  class="empty"
                 >
+                  No matching parameters.
+                </td>
               </tr>
             {/each}
           </tbody>

@@ -53,19 +53,19 @@
         <Link href={contributor.homepage}><Fa icon={faHome} /></Link>
       {/if}
       {#if contributor.github}
-        <Link href="https://github.com/{contributor.github}"
-          ><Fa icon={faGithub} /></Link
-        >
+        <Link href="https://github.com/{contributor.github}">
+          <Fa icon={faGithub} />
+        </Link>
       {/if}
       {#if contributor.gitlab}
-        <Link href="https://gitlab.com/{contributor.gitlab}"
-          ><Fa icon={faGitlab} /></Link
-        >
+        <Link href="https://gitlab.com/{contributor.gitlab}">
+          <Fa icon={faGitlab} />
+        </Link>
       {/if}
       {#if contributor.orcid}
-        <Link href="https://orcid.org/{contributor.orcid}"
-          ><Fa icon={faOrcid} /></Link
-        >
+        <Link href="https://orcid.org/{contributor.orcid}">
+          <Fa icon={faOrcid} />
+        </Link>
       {/if}
     </div>
     <Accordion
@@ -81,11 +81,11 @@
     >
       <Ul>
         {#each contributedModels as m (m.slug)}
-          <Li
-            ><Link href={resolve("/models/[slug]", { slug: m.slug })}
-              >{m.title}</Link
-            ></Li
-          >
+          <Li>
+            <Link href={resolve("/models/[slug]", { slug: m.slug })}>
+              {m.title}
+            </Link>
+          </Li>
         {/each}
       </Ul>
     </Accordion>

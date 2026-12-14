@@ -108,6 +108,14 @@
     { value: "unvalidated", label: "Unvalidated" },
   ];
 
+  type Review = "all" | "reviewed" | "unreviewed";
+  let review = $state<Review>("all");
+  const reviewOptions: Array<{ value: Review; label: string }> = [
+    { value: "all", label: "All" },
+    { value: "reviewed", label: "Reviewed" },
+    { value: "unreviewed", label: "Unreviewed" },
+  ];
+
   // "/" focuses the model filter when the user isn't typing into a field.
   // Ctrl/Cmd+F is left to the browser's find bar (users rely on it, and
   // find-in-page also reaches text the filter doesn't search).
@@ -145,6 +153,7 @@
     active = {};
     query = "";
     validation = "all";
+    review = "all";
   }
 
   const activeChips = $derived(
@@ -178,6 +187,9 @@
       if (validation === "validated" && !validatedSlugs.has(slug)) return false;
       if (validation === "unvalidated" && validatedSlugs.has(slug))
         return false;
+      const unreviewed = info.reviewed === false;
+      if (review === "reviewed" && unreviewed) return false;
+      if (review === "unreviewed" && !unreviewed) return false;
       for (const [cat, sel] of Object.entries(active)) {
         if (sel.size === 0) continue;
         // `cat` is a dynamic facet category built from Tags at runtime, not
@@ -311,6 +323,21 @@
           </ButtonTab>
         {/each}
       </div>
+      <div
+        class="validation-toggle"
+        role="group"
+        aria-label="Filter by review status"
+      >
+        {#each reviewOptions as { value, label } (value)}
+          <ButtonTab
+            selected={review === value}
+            aria-pressed={review === value}
+            onclick={() => (review = value)}
+          >
+            {label}
+          </ButtonTab>
+        {/each}
+      </div>
     {/if}
   </div>
   {#if activeChips.length > 0}
@@ -345,6 +372,7 @@
         href={resolve("/models/[slug]", { slug })}
         image={schemes[slug]}
         parts={info.tags["Part of Photosynthesis"]}
+        unreviewed={info.reviewed === false}
         license={info.license
           ? shortenTo(`${info.license} - ${info.journal}`, 35)
           : undefined}

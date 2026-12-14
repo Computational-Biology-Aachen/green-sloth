@@ -37,8 +37,10 @@
 </Button>
 <span
   class="visually-hidden"
-  role="status">{status}</span
+  role="status"
 >
+  {status}
+</span>
 
 <style>
   .visually-hidden {

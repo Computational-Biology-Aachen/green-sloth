@@ -7,6 +7,7 @@ export const meta: ModelMeta = {
   journal: "New Phytol.",
   license: "© New Phytologist Trust",
   DOI: "10.1111/nph.15668",
+  reviewed: false,
   tags: {
     "Part of Photosynthesis": ["CBB Cycle", "Photorespiration"],
     "Model type": ["Steady State"],

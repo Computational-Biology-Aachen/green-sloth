@@ -273,11 +273,9 @@
 <SectionHeader width="narrow">
   <Row justify="between">
     <div class="hundo">
-      <H1 color="light"
-        >{data.meta.title}{data.meta.journal
-          ? `, ${data.meta.journal}`
-          : ""}</H1
-      >
+      <H1 color="light">
+        {data.meta.title}{data.meta.journal ? `, ${data.meta.journal}` : ""}
+      </H1>
     </div>
 
     <Pair justify="end">
@@ -297,31 +295,43 @@
         {#if model instanceof KineticModelBuilder}
           <ButtonMenuItem
             onclick={saveModel}
-            --text="var(--color-text)">SBML</ButtonMenuItem
+            --text="var(--color-text)"
           >
+            SBML
+          </ButtonMenuItem>
           <ButtonMenuItem
             onclick={saveMxlpy}
-            --text="var(--color-text)">MxlPy</ButtonMenuItem
+            --text="var(--color-text)"
           >
+            MxlPy
+          </ButtonMenuItem>
         {/if}
         {#if model instanceof SteadyStateModelBuilder}
           <ButtonMenuItem
             onclick={saveMxlpy}
-            --text="var(--color-text)">MxlPy</ButtonMenuItem
+            --text="var(--color-text)"
           >
+            MxlPy
+          </ButtonMenuItem>
         {/if}
         <ButtonMenuItem
           onclick={saveMxlJson}
-          --text="var(--color-text)">mxl.json</ButtonMenuItem
+          --text="var(--color-text)"
         >
+          mxl.json
+        </ButtonMenuItem>
         <ButtonMenuItem
           onclick={saveMxlweb}
-          --text="var(--color-text)">mxlweb</ButtonMenuItem
+          --text="var(--color-text)"
         >
+          mxlweb
+        </ButtonMenuItem>
         <ButtonMenuItem
           onclick={savePython}
-          --text="var(--color-text)">Python</ButtonMenuItem
+          --text="var(--color-text)"
         >
+          Python
+        </ButtonMenuItem>
       </ButtonMenu>
       <InfoButton
         url="{resolve('/howto')}?section=website"
@@ -354,11 +364,27 @@
           <span class="citation-badge citation-badge--loading">...</span>
         {:else if citationCount !== null}
           <span class="citation-badge">{citationCount} citations</span>
-        {/if}</a
-      >
+        {/if}
+      </a>
     </div>
   {/if}
 </SectionHeader>
+
+{#if data.meta.reviewed === false}
+  <Section
+    variant="light"
+    width="narrow"
+  >
+    <InfoBox
+      header="Not yet reviewed"
+      variant="warning"
+    >
+      No human has reviewed this model implementation yet. It may contain
+      errors; check results against the original publication before relying on
+      them.
+    </InfoBox>
+  </Section>
+{/if}
 
 <!-- Scheme + description -->
 {#if data.schemeUrl || data.desc}
@@ -454,9 +480,9 @@
       {#each curationHistory as entry (entry.date.getTime() + entry.contributor.key)}
         <Li>
           {formatCurationDate(entry.date)}: {entry.desc} by
-          <Link href="{resolve('/about')}#{entry.contributor.key}"
-            >{entry.contributor.name}</Link
-          >
+          <Link href="{resolve('/about')}#{entry.contributor.key}">
+            {entry.contributor.name}
+          </Link>
         </Li>
       {/each}
     </Ul>
@@ -467,20 +493,24 @@
         <Button
           variant="inverted"
           onclick={downloadValidation}
-          ><Icon>download</Icon> Download code</Button
         >
+          <Icon>download</Icon> Download code
+        </Button>
       {/if}
       {#if hasValidation && model instanceof KineticModelBuilder}
         <Button
           variant="inverted"
           onclick={downloadNotebook}
-          ><Icon>download</Icon> Download as MxlPy notebook</Button
         >
+          <Icon>download</Icon> Download as MxlPy notebook
+        </Button>
       {/if}
-      <Text
-        >This model was validated by reproducing the following figures of the <Link
-          href="https://doi.org/{data.meta.DOI}">original publication</Link
-        >. Due to copyright restrictions, a side-by-side comparison of the
+      <Text>
+        This model was validated by reproducing the following figures of the <Link
+          href="https://doi.org/{data.meta.DOI}"
+        >
+          original publication
+        </Link>. Due to copyright restrictions, a side-by-side comparison of the
         original figures is not shown here.
         {#if hasValidation && paperFigures.length !== 0}
           In the <i>Interactive</i> tab, each figure is simulated from this model
@@ -522,8 +552,8 @@
       header="Validation figures missing"
       variant="warning"
     >
-      This model implementation has not been validated yet.</InfoBox
-    >
+      This model implementation has not been validated yet.
+    </InfoBox>
   {/if}
 </Section>
 

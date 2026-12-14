@@ -34,12 +34,12 @@
 </script>
 
 {#snippet symCell(id: string)}
-  <td class="sym"
-    ><Math
+  <td class="sym">
+    <Math
       tex={sym(id)}
       display={false}
-    /></td
-  >
+    />
+  </td>
 {/snippet}
 
 {#if model.variables.size > 0}
@@ -176,23 +176,23 @@
     >
       <table>
         <thead>
-          <tr
-            ><th>Symbol</th><th>ID</th><th>Rate</th><th>Stoichiometry</th><th
-              >Unit</th
-            ></tr
-          >
+          <tr>
+            <th>Symbol</th><th>ID</th><th>Rate</th><th>Stoichiometry</th><th>
+              Unit
+            </th>
+          </tr>
         </thead>
         <tbody>
           {#each model.reactions as [id, rxn] (id)}
             <tr>
               {@render symCell(id)}
               <td class="id">{id}</td>
-              <td class="eq"
-                ><Math
+              <td class="eq">
+                <Math
                   tex={rxn.fn.toTex(texNames)}
                   display={false}
-                /></td
-              >
+                />
+              </td>
               <td class="eq">
                 <Math
                   tex={stoichToTex(rxn.stoichiometry, texNames)}

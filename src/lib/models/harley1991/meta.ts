@@ -7,6 +7,7 @@ export const meta: ModelMeta = {
   journal: "Photosynth. Res.",
   license: "© Kluwer Academic Publishers",
   DOI: "10.1007/BF00035838",
+  reviewed: false,
   tags: {
     "Part of Photosynthesis": ["CBB Cycle", "Photorespiration"],
     "Model type": ["Steady State"],

@@ -7,6 +7,7 @@ export const meta: ModelMeta = {
   journal: "Photosynthesis in silico",
   license: "© Springer",
   DOI: "10.1007/978-1-4020-9237-4_9",
+  reviewed: false,
   tags: {
     "Part of Photosynthesis": ["CBB Cycle", "Photorespiration"],
     "Model type": ["Steady State"],

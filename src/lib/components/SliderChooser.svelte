@@ -67,12 +67,16 @@
       <Button
         variant="secondary"
         disabled={Object.keys(overrides).length === 0}
-        onclick={() => (overrides = {})}>Restore model defaults</Button
+        onclick={() => (overrides = {})}
       >
+        Restore model defaults
+      </Button>
       <Button
         popovertarget={popovertarget}
-        popovertargetaction="hide">Close</Button
+        popovertargetaction="hide"
       >
+        Close
+      </Button>
     </div>
   </Row>
 

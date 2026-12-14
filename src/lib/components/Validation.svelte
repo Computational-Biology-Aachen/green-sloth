@@ -357,8 +357,9 @@
                 >
                   {#if plot.title || plot.panel}
                     <p class="plot-title">
-                      {#if plot.panel}<span class="panel">{plot.panel}</span
-                        >{/if}
+                      {#if plot.panel}<span class="panel">
+                          {plot.panel}
+                        </span>{/if}
                       {plot.title ?? ""}
                     </p>
                   {/if}

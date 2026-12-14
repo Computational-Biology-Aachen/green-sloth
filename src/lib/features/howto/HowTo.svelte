@@ -320,8 +320,10 @@ npm run dev               # open the model page, confirm the analyses run`;
           aria-selected={section === s.key}
           tabindex={section === s.key ? 0 : -1}
           class={section === s.key ? "inverted active-tab" : "inverted"}
-          onclick={() => setSection(s.key)}>{s.label}</Button
+          onclick={() => setSection(s.key)}
         >
+          {s.label}
+        </Button>
       {/each}
     </div>
   </Row>
@@ -360,8 +362,10 @@ npm run dev               # open the model page, confirm the analyses run`;
         the Python package. All the models are barebones ODE models, so they
         only need the MxlPy package to run. Look at the <a
           href="https://cpbl.rwth-aachen.de/MxlPy/latest/"
-          target="_blank">MxlPy documentation</a
-        > for more information on how to use the package and the models.
+          target="_blank"
+        >
+          MxlPy documentation
+        </a> for more information on how to use the package and the models.
       </Text>
     </Section>
   {:else if section === "fittodata"}
@@ -500,8 +504,10 @@ npm run dev               # open the model page, confirm the analyses run`;
           the data. To help with this journey, we provide an example fitting
           routine using the <a
             target="_blank"
-            href="{resolve('/models')}/matuszynska2016">Matuszynska2016</a
+            href="{resolve('/models')}/matuszynska2016"
           >
+            Matuszynska2016
+          </a>
           model. The snippets shown here are part of a Jupyter Notebook using Python
           and the MxlPy package. The latter has built-in fitting functions, but because
           we are addressing a more complex problem, we will use a custom-built fitting
@@ -517,10 +523,12 @@ npm run dev               # open the model page, confirm the analyses run`;
           showcases NPQ. Using the tag system, live simulations, and the model
           information tables, we determine that <a
             target="_blank"
-            href="{resolve('/models')}/matuszynska2016">Matuszynska2016</a
-          > is a good candidate. We tried to fit the model to our data through the
-          online tool; however, we quickly realized that the model does not have a
-          true variable for NPQ and can only be calculated from the model's fluorescence
+            href="{resolve('/models')}/matuszynska2016"
+          >
+            Matuszynska2016
+          </a> is a good candidate. We tried to fit the model to our data through
+          the online tool; however, we quickly realized that the model does not have
+          a true variable for NPQ and can only be calculated from the model's fluorescence
           output. However, because our experimental data is measured the same way,
           we can still use this model; we need our own fitting routine. So now, we
           download the MxlPy version of the model and start our fitting journey.
@@ -617,10 +625,10 @@ npm run dev               # open the model page, confirm the analyses run`;
           </Pre>
         </Accordion>
         <Text>
-          We can now run the fitting routine. We will use the <Code
-            >least_squares</Code
-          > function from <Code>scipy.optimize</Code>. The arguments are the
-          residual function, the starting guess, and the bounds. The fitting
+          We can now run the fitting routine. We will use the <Code>
+            least_squares
+          </Code> function from <Code>scipy.optimize</Code>. The arguments are
+          the residual function, the starting guess, and the bounds. The fitting
           routine returns a set of parameters that best fit the experimental
           data. We can then use these parameters to rerun the model and assess
           how well it fits the data. The following code shows how to run the
@@ -668,25 +676,29 @@ npm run dev               # open the model page, confirm the analyses run`;
           <button
             type="button"
             class="link-button"
-            onclick={() => setSection("submit")}>in-app builder</button
-          >: paste your model, confirm it simulates in the live preview, fill in
-          the metadata, and open a pre-filled issue. A workflow validates it and
-          opens the pull request for you.
+            onclick={() => setSection("submit")}
+          >
+            in-app builder
+          </button>: paste your model, confirm it simulates in the live preview,
+          fill in the metadata, and open a pre-filled issue. A workflow
+          validates it and opens the pull request for you.
         </Li>
         <Li>
           <Bold>As a pull request yourself.</Bold> Clone the repo, drop a
           <Code>src/lib/models/&lt;slug&gt;/</Code> folder (below), run the checks,
           and open a PR. A more comprehensive guide can be found in <Link
-            href="{repo}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</Link
+            href="{repo}/blob/main/CONTRIBUTING.md"
           >
+            CONTRIBUTING.md
+          </Link>
         </Li>
       </Ol>
       <H1>How a model looks like</H1>
       <Text>
-        Models are auto-discovered directories under <Code
-          >src/lib/models/&lt;slug&gt;/</Code
-        >. The <Bold>required</Bold> files are the <Code>meta.ts</Code> and a model
-        file in any supported format:
+        Models are auto-discovered directories under <Code>
+          src/lib/models/&lt;slug&gt;/
+        </Code>. The <Bold>required</Bold> files are the <Code>meta.ts</Code> and
+        a model file in any supported format:
       </Text>
       <Ol>
         <Li><Code>model.mxl.json</Code> (preferred)</Li>
@@ -705,24 +717,26 @@ npm run dev               # open the model page, confirm the analyses run`;
         model file for you:
       </Text>
       <Ol>
-        <Li
-          ><a
+        <Li>
+          <a
             href="https://github.com/Computational-Biology-Aachen/mxlpy"
             target="_blank"
-            rel="noopener noreferrer"><Code>MxlPy</Code></a
-          >: A python package for working with ODE models, that has the
-          canonical <Code>.mxl.json</Code> export.</Li
-        >
-        <Li
-          ><Bold>SBML</Bold>: Use a tool that exports an <Code>sbml</Code> file and
-          drop it in the folder and greensloth converts it on load with <Code
-            >sbmlToModel</Code
-          >.</Li
-        >
-        <Li
-          >Handwriting a <Code>model.ts</Code> file to correspond to your model. (Very
-          tedious)</Li
-        >
+            rel="noopener noreferrer"
+          >
+            <Code>MxlPy</Code>
+          </a>: A python package for working with ODE models, that has the
+          canonical <Code>.mxl.json</Code> export.
+        </Li>
+        <Li>
+          <Bold>SBML</Bold>: Use a tool that exports an <Code>sbml</Code> file and
+          drop it in the folder and greensloth converts it on load with <Code>
+            sbmlToModel
+          </Code>.
+        </Li>
+        <Li>
+          Handwriting a <Code>model.ts</Code> file to correspond to your model. (Very
+          tedious)
+        </Li>
       </Ol>
       <H2>2. The <Code>meta.ts</Code> file</H2>
       <Text>
@@ -733,47 +747,51 @@ npm run dev               # open the model page, confirm the analyses run`;
       <Pre>{metaTs}</Pre>
       <Accordion title="Each field explained">
         <Text>
-          The <Code>meta.ts</Code> file is a TypeScript file that exports a <Code
-            >meta</Code
-          > object of type <Code>ModelMeta</Code>. The <Code>ModelMeta</Code> type
-          is defined in <Code>$lib/types</Code>. The <Code>meta</Code> object contains
-          the following fields:
+          The <Code>meta.ts</Code> file is a TypeScript file that exports a <Code>
+            meta
+          </Code> object of type <Code>ModelMeta</Code>. The <Code>
+            ModelMeta
+          </Code> type is defined in <Code>$lib/types</Code>. The <Code>
+            meta
+          </Code> object contains the following fields:
         </Text>
         <Ol>
-          <Li
-            ><Bold>slug</Bold>: The slug of the model, which is the directory
-            name.</Li
-          >
-          <Li
-            ><Bold>title</Bold>: The title of the model, often the first
-            Author's surname and the year of publication.</Li
-          >
+          <Li>
+            <Bold>slug</Bold>: The slug of the model, which is the directory
+            name.
+          </Li>
+          <Li>
+            <Bold>title</Bold>: The title of the model, often the first Author's
+            surname and the year of publication.
+          </Li>
           <Li><Bold>DOI</Bold>: The DOI of the model.</Li>
           <Li><Bold>journal</Bold>: The journal of the model.</Li>
-          <Li
-            ><Bold>license</Bold>: If the publication is open access, this field
+          <Li>
+            <Bold>license</Bold>: If the publication is open access, this field
             should be filled with the license information. If non-open access,
-            but a scheme is recreated, 'Recreated' should be added</Li
-          >
-          <Li
-            ><Bold>tags</Bold>: The tags of the model. The <Code>Object</Code> should
+            but a scheme is recreated, 'Recreated' should be added
+          </Li>
+          <Li>
+            <Bold>tags</Bold>: The tags of the model. The <Code>Object</Code> should
             include all available tag categories, if the model does not have a tag
             of that category, the array should be empty. The avaiable Tags can be
             found in the
             <a
               href="{repo}/blob/main/src/lib/tags.ts"
               target="_blank"
-              rel="noopener noreferrer"><Code>tags.ts</Code></a
-            > file.</Li
-          >
+              rel="noopener noreferrer"
+            >
+              <Code>tags.ts</Code>
+            </a> file.
+          </Li>
           <Li><Bold>analyses</Bold>: The analyses of the model.</Li>
-          <Li
-            ><Bold>dataSelects</Bold> (optional): Pickers that swap a model data set
+          <Li>
+            <Bold>dataSelects</Bold> (optional): Pickers that swap a model data set
             between alternatives (e.g. light spectra), shown above the dashboard's
             sliders. Each names the <Code>data</Code> id, its options, the
             <Code>default</Code> option and a lazy <Code>load</Code> of the option
-            values (e.g. <Code>() =&gt; import("./lights.json")</Code>).</Li
-          >
+            values (e.g. <Code>() =&gt; import("./lights.json")</Code>).
+          </Li>
           <Li><Bold>contributors</Bold>: The contributors of the model.</Li>
         </Ol>
       </Accordion>
@@ -791,10 +809,10 @@ npm run dev               # open the model page, confirm the analyses run`;
         format and should be named <Code>scheme.svg</Code>. Depending on the
         license of the publication, the scheme can be directly taken from there,
         or it can bre loosely recreated. If the scheme is recreated, it should
-        be mentioned in the <Code>license</Code> field of the <Code
-          >meta.ts</Code
-        > file. This step is optional, but highly recommended, as it helps to understand
-        the model better.
+        be mentioned in the <Code>license</Code> field of the <Code>
+          meta.ts
+        </Code> file. This step is optional, but highly recommended, as it helps to
+        understand the model better.
       </Text>
       <H2>4. The model validation</H2>
       <Text>
@@ -809,12 +827,12 @@ npm run dev               # open the model page, confirm the analyses run`;
         to explain the errors and the reasoning behind it.
       </Text>
       <Text>
-        A model can also declare its figures as data in <Code
-          >validation.ts</Code
-        >, next to <Code>meta.ts</Code>. These run from the model on the website
-        itself when a figure is opened, can be downloaded as an MxlPy notebook,
-        and are checked against frozen reference values whenever the model
-        changes.
+        A model can also declare its figures as data in <Code>
+          validation.ts
+        </Code>, next to <Code>meta.ts</Code>. These run from the model on the
+        website itself when a figure is opened, can be downloaded as an MxlPy
+        notebook, and are checked against frozen reference values whenever the
+        model changes.
       </Text>
       <H2>5. Verify and open a PR</H2>
       <Pre>{verifyCode}</Pre>

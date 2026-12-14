@@ -83,13 +83,18 @@
   <text
     x="0"
     y={H - 2}
-    text-anchor="start">{xMin}</text
+    text-anchor="start"
   >
+    {xMin}
+  </text>
   <text
     x={W}
     y={H - 2}
-    text-anchor="end">{xMax} {unit}</text
+    text-anchor="end"
   >
+    {xMax}
+    {unit}
+  </text>
 </svg>
 
 <style>

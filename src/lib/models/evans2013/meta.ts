@@ -7,6 +7,7 @@ export const meta: ModelMeta = {
   journal: "Plant Cell Environ.",
   license: "© Blackwell Publishing Ltd",
   DOI: "10.1111/j.1365-3040.2012.02591.x",
+  reviewed: false,
   tags: {
     "Part of Photosynthesis": [],
     "Model type": ["Steady State"],

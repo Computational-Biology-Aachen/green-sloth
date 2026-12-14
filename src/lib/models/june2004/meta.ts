@@ -7,6 +7,7 @@ export const meta: ModelMeta = {
   journal: "Funct. Plant Biol.",
   license: "© CSIRO",
   DOI: "10.1071/FP03250",
+  reviewed: false,
   tags: {
     "Part of Photosynthesis": ["PSII"],
     "Model type": ["Steady State"],

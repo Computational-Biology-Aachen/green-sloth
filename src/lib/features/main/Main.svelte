@@ -58,8 +58,10 @@
     {citationAuthors}. <i>{citationJournal}</i>;
     <a
       href={citationDOI}
-      target="_blank">{citationDOI}</a
+      target="_blank"
     >
+      {citationDOI}
+    </a>
   </Text>
 
   <H2>Motivation</H2>
@@ -94,8 +96,10 @@
     Led by the
     <a
       href="https://www.cpbl.rwth-aachen.de/go/id/sazuq/?lidx=1"
-      target="_blank">Computational Life Science</a
+      target="_blank"
     >
+      Computational Life Science
+    </a>
     group at RWTH Aachen.
     <a href="mailto:elouen.corvest@rwth-aachen.de">Contact us</a> with ideas or models
     to include.
@@ -112,8 +116,9 @@
     already curated and popular models.
   </Text>
   <Text>
-    GreenSloth shows its curated models in a <a href={resolve("models")}>list</a
-    > with the model's name and scheme. Furthermore, GreenSloth introduces manually
+    GreenSloth shows its curated models in a <a href={resolve("models")}>
+      list
+    </a> with the model's name and scheme. Furthermore, GreenSloth introduces manually
     curated categories to see where the chosen models overlap. These categories are
     separated into a tag system to facilitate selecting the right model.
   </Text>
@@ -129,11 +134,13 @@
   <H2>Comparison</H2>
   <Text>
     To help choose between models, GreenSloth lets you <Link
-      href={resolve("compare")}>compare</Link
-    > vital information between two models directly. This enables a quicker and more
-    efficient way to choose which model is best tailored to your specific needs. While
-    most comparisons are done using the information from each model summary, GreenSloth
-    also uses more advanced, newly developed techniques.
+      href={resolve("compare")}
+    >
+      compare
+    </Link> vital information between two models directly. This enables a quicker
+    and more efficient way to choose which model is best tailored to your specific
+    needs. While most comparisons are done using the information from each model summary,
+    GreenSloth also uses more advanced, newly developed techniques.
   </Text>
 </Section>
 

@@ -7,6 +7,7 @@ export const meta: ModelMeta = {
   journal: "Plant Cell Environ.",
   license: "© Blackwell Publishing Ltd",
   DOI: "10.1046/j.0016-8025.2003.01050.x",
+  reviewed: false,
   tags: {
     "Part of Photosynthesis": ["CBB Cycle", "Photorespiration"],
     "Model type": ["Steady State"],

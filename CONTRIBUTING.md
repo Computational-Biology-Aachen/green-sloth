@@ -78,6 +78,8 @@ export const meta: ModelMeta = {
 };
 ```
 
+Set `reviewed: false` while no human has reviewed the implementation (e.g. a generated model): the gallery card gets a "Not reviewed" badge and the model page a warning. Delete the line once it's reviewed.
+
 The full `ModelMeta` / analysis options (plot layouts, normalization, timeouts) are documented in `src/lib/types.ts`.
 
 ## 3. `model.md`, `comment.md`, `scheme.svg`

@@ -73,27 +73,33 @@
         y="81.641235"
         style="line-height:1.05"
         xml:space="preserve"
-        ><tspan
+      >
+        <tspan
           x="-8.3510342"
           y="81.641235"
           fill="#000000"
           font-weight="bold"
-          stroke-width=".20733">Stroma</tspan
-        ></text
-      >
+          stroke-width=".20733"
+        >
+          Stroma
+        </tspan>
+      </text>
       <text
         x="-8.6871319"
         y="111.034"
         style="line-height:1.05"
         xml:space="preserve"
-        ><tspan
+      >
+        <tspan
           x="-8.6871319"
           y="111.034"
           fill="#000000"
           font-weight="bold"
-          stroke-width=".20733">Lumen</tspan
-        ></text
-      >
+          stroke-width=".20733"
+        >
+          Lumen
+        </tspan>
+      </text>
     </g>
   </g>
   <g>
@@ -133,13 +139,16 @@
         stroke-width=".15997"
         style="line-height:1.05"
         xml:space="preserve"
-        ><tspan
+      >
+        <tspan
           x="38.198166"
           y="121.64397"
           font-weight="bold"
-          stroke-width=".15997">OEC</tspan
-        ></text
-      >
+          stroke-width=".15997"
+        >
+          OEC
+        </tspan>
+      </text>
     </g>
   </g>
   <g>
@@ -170,13 +179,16 @@
         stroke-width=".26458"
         style="line-height:1.05"
         xml:space="preserve"
-        ><tspan
+      >
+        <tspan
           x="35.06604"
           y="97.935089"
           font-weight="bold"
-          stroke-width=".26458">PSII</tspan
-        ></text
-      >
+          stroke-width=".26458"
+        >
+          PSII
+        </tspan>
+      </text>
     </g>
     <g
       class="apparatus"
@@ -205,13 +217,16 @@
         stroke-width=".19471"
         style="line-height:1.05"
         xml:space="preserve"
-        ><tspan
+      >
+        <tspan
           x="81.581627"
           y="96.500351"
           font-weight="bold"
-          stroke-width=".19471">Cytb6f</tspan
-        ></text
-      >
+          stroke-width=".19471"
+        >
+          Cytb6f
+        </tspan>
+      </text>
     </g>
     <g
       class="apparatus"
@@ -240,14 +255,17 @@
         stroke-width=".26458"
         style="line-height:1.05"
         xml:space="preserve"
-        ><tspan
+      >
+        <tspan
           x="142.85011"
           y="97.935097"
           font-weight="bold"
           stroke-width=".26458"
-          text-anchor="middle">PSI</tspan
-        ></text
-      >
+          text-anchor="middle"
+        >
+          PSI
+        </tspan>
+      </text>
     </g>
     <g
       class="apparatus"
@@ -326,14 +344,17 @@
           stroke-width=".26458"
           style="line-height:1.05"
           xml:space="preserve"
-          ><tspan
+        >
+          <tspan
             x="182.6032"
             y="114.88722"
             font-weight="bold"
             stroke-width=".26458"
-            text-anchor="middle">ATP</tspan
-          ></text
-        >
+            text-anchor="middle"
+          >
+            ATP
+          </tspan>
+        </text>
         <text
           x="182.46231"
           y="121.32639"
@@ -341,14 +362,17 @@
           stroke-width=".16954"
           style="line-height:1.05"
           xml:space="preserve"
-          ><tspan
+        >
+          <tspan
             x="182.46231"
             y="121.32639"
             font-weight="bold"
             stroke-width=".16954"
-            text-anchor="middle">Synth</tspan
-          ></text
-        >
+            text-anchor="middle"
+          >
+            Synth
+          </tspan>
+        </text>
       </g>
     </g>
   </g>
@@ -393,13 +417,16 @@
         stroke-width="1.5"
         style="line-height:1.05"
         xml:space="preserve"
-        ><tspan
+      >
+        <tspan
           x="84.040245"
           y="35.86248"
           font-weight="bold"
-          stroke-width="1.5">CBB</tspan
-        ></text
-      >
+          stroke-width="1.5"
+        >
+          CBB
+        </tspan>
+      </text>
     </g>
   </g>
   <g>
@@ -431,14 +458,17 @@
         stroke-width=".16071"
         style="line-height:1.05"
         xml:space="preserve"
-        ><tspan
+      >
+        <tspan
           x="151.55708"
           y="78.873222"
           font-weight="bold"
           stroke-width=".16071"
-          text-anchor="middle">FNR</tspan
-        ></text
-      >
+          text-anchor="middle"
+        >
+          FNR
+        </tspan>
+      </text>
     </g>
   </g>
   <g>
@@ -474,15 +504,18 @@
         stroke-width=".26458"
         style="line-height:1.05"
         xml:space="preserve"
-        ><tspan
+      >
+        <tspan
           x="69.299072"
           y="97.265427"
           font-size="8.4667px"
           font-weight="bold"
           stroke-width=".26458"
-          text-anchor="middle">PQ</tspan
-        ></text
-      >
+          text-anchor="middle"
+        >
+          PQ
+        </tspan>
+      </text>
     </g>
   </g>
   <g>
@@ -519,15 +552,18 @@
         style="line-height:1.05"
         xml:space="preserve"
         transform="scale(1.0216164,0.97884101)"
-        ><tspan
+      >
+        <tspan
           x="115.65562"
           y="119.93788"
           font-size="8.64972px"
           font-weight="bold"
           stroke-width="0.270299"
-          text-anchor="middle">PC</tspan
-        ></text
-      >
+          text-anchor="middle"
+        >
+          PC
+        </tspan>
+      </text>
     </g>
     <g
       class="apparatus"
@@ -562,15 +598,18 @@
         style="line-height:1.05"
         xml:space="preserve"
         transform="scale(1.0216164,0.97884101)"
-        ><tspan
+      >
+        <tspan
           x="43.870968"
           y="52.169224"
           font-size="8.64972px"
           font-weight="bold"
           stroke-width="0.270299"
-          text-anchor="middle">NPQ</tspan
-        ></text
-      >
+          text-anchor="middle"
+        >
+          NPQ
+        </tspan>
+      </text>
       <path
         stroke="#ea5555"
         stroke-width="1.49"
@@ -612,7 +651,8 @@
           font-size="8.81944px"
           stroke-width="0.270299"
           text-anchor="middle"
-          >Photo-
+        >
+          Photo-
         </tspan>
         <tspan
           x="116.82587"
@@ -653,7 +693,8 @@
         text-anchor="middle"
         transform="scale(1.0216164,0.97884102)"
         style="text-align:center"
-        ><tspan>RuBisCO</tspan>
+      >
+        <tspan>RuBisCO</tspan>
       </text>
     </g>
   </g>

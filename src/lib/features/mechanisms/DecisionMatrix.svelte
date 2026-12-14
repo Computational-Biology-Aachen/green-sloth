@@ -51,8 +51,10 @@
               <a
                 href="https://doi.org/{row.doi}"
                 target="_blank"
-                rel="noopener noreferrer">{row.citation}</a
+                rel="noopener noreferrer"
               >
+                {row.citation}
+              </a>
             {:else}
               {row.citation}
             {/if}
@@ -60,8 +62,10 @@
               <a
                 class="badge"
                 href={resolve("/models/[slug]", { slug: row.slug })}
-                title="Explore {row.citation} in green-sloth">model</a
+                title="Explore {row.citation} in green-sloth"
               >
+                model
+              </a>
             {/if}
           </th>
           {#each meta.decisions as d (d.id)}

@@ -22,12 +22,12 @@
 </script>
 
 {#snippet symCell(id: string)}
-  <td class="sym"
-    ><Math
+  <td class="sym">
+    <Math
       tex={sym(id)}
       display={false}
-    /></td
-  >
+    />
+  </td>
 {/snippet}
 
 {#if model.parameters.size > 0}
