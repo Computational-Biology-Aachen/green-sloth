@@ -4,7 +4,12 @@
   "title": "Mxl analysis format",
   "description": "Simulations, data handling, plots and checks for one .mxl.json model, as plain data that runs on several backends (mxlweb, MxlPy). Analyses not possible for the model's kind (e.g. a time course of a steady-state model) are rejected by the schema; whether ids exist in the model is left to consumers.",
   "type": "object",
-  "required": ["spec_version", "kind", "model", "analyses"],
+  "required": [
+    "spec_version",
+    "kind",
+    "model",
+    "analyses"
+  ],
   "additionalProperties": false,
   "properties": {
     "$schema": {
@@ -13,8 +18,11 @@
     },
     "spec_version": {
       "type": "string",
-      "enum": ["0.1", "0.2"],
-      "description": "Version of the analysis format (pre-1.0: a minor bump may break, see ADR 0011). Expressions are stored as node trees (ADR 0014). 0.2 adds expression step durations; every 0.1 document is a valid 0.2 document."
+      "enum": [
+        "0.1",
+        "0.2"
+      ],
+      "description": "Version of the analysis format (pre-1.0: a minor bump may break, see ADR 0011). Expressions are stored as node trees (ADR 0014). 0.2 adds expression step durations, which a 0.1 document may not use; every 0.1 document is a valid 0.2 document."
     },
     "kind": {
       "type": "string",
@@ -27,7 +35,10 @@
     },
     "model": {
       "type": "object",
-      "required": ["model_id", "kind"],
+      "required": [
+        "model_id",
+        "kind"
+      ],
       "additionalProperties": false,
       "properties": {
         "model_id": {
@@ -35,7 +46,11 @@
           "description": "`model_id` of the .mxl.json model analysed."
         },
         "kind": {
-          "enum": ["kinetic", "ode", "steady-state"],
+          "enum": [
+            "kinetic",
+            "ode",
+            "steady-state"
+          ],
           "description": "`kind` of that model; decides which analyses are possible."
         }
       }
@@ -92,6 +107,27 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "spec_version": {
+            "const": "0.1"
+          }
+        },
+        "required": [
+          "spec_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "analyses": {
+            "items": {
+              "$ref": "#/$defs/spec01Rules"
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -102,13 +138,19 @@
     "node": {
       "type": "object",
       "description": "A math expression node, as in the model formats (kinetic-model.schema.json `$defs/node`). The 'type' discriminator selects the operand fields.",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "properties": {
         "type": {
           "type": "string"
         },
         "value": {
-          "type": ["number", "string", "boolean"],
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ],
           "description": "Payload of a leaf node (Num/Name/Bool)."
         },
         "child": {
@@ -140,7 +182,9 @@
             }
           },
           "then": {
-            "required": ["value"],
+            "required": [
+              "value"
+            ],
             "properties": {
               "value": {
                 "type": "number"
@@ -157,7 +201,9 @@
             }
           },
           "then": {
-            "required": ["value"],
+            "required": [
+              "value"
+            ],
             "properties": {
               "value": {
                 "type": "string"
@@ -174,7 +220,9 @@
             }
           },
           "then": {
-            "required": ["value"],
+            "required": [
+              "value"
+            ],
             "properties": {
               "value": {
                 "type": "boolean"
@@ -200,7 +248,10 @@
         {
           "type": "object",
           "description": "Integrate and report at `tEval`.",
-          "required": ["kind", "tEval"],
+          "required": [
+            "kind",
+            "tEval"
+          ],
           "additionalProperties": false,
           "properties": {
             "kind": {
@@ -219,7 +270,10 @@
         {
           "type": "object",
           "description": "Hold each step's parameter values for its duration.",
-          "required": ["kind", "steps"],
+          "required": [
+            "kind",
+            "steps"
+          ],
           "additionalProperties": false,
           "properties": {
             "kind": {
@@ -249,7 +303,9 @@
         {
           "type": "object",
           "description": "Integrate to dx/dt ≈ 0; for a steady-state model, evaluate it.",
-          "required": ["kind"],
+          "required": [
+            "kind"
+          ],
           "additionalProperties": false,
           "properties": {
             "kind": {
@@ -266,7 +322,10 @@
     },
     "protocolStep": {
       "type": "object",
-      "required": ["duration", "set"],
+      "required": [
+        "duration",
+        "set"
+      ],
       "additionalProperties": false,
       "properties": {
         "duration": {
@@ -300,7 +359,9 @@
         {
           "type": "object",
           "description": "Remove a reaction (kinetic models only).",
-          "required": ["removeReaction"],
+          "required": [
+            "removeReaction"
+          ],
           "additionalProperties": false,
           "properties": {
             "removeReaction": {
@@ -311,7 +372,10 @@
         {
           "type": "object",
           "description": "Replace a derived quantity's formula with an expression over model ids.",
-          "required": ["setAssignment", "to"],
+          "required": [
+            "setAssignment",
+            "to"
+          ],
           "additionalProperties": false,
           "properties": {
             "setAssignment": {
@@ -325,7 +389,10 @@
         {
           "type": "object",
           "description": "Replace a parameter with a derived quantity, e.g. a light driven by `time`.",
-          "required": ["parameterToAssignment", "to"],
+          "required": [
+            "parameterToAssignment",
+            "to"
+          ],
           "additionalProperties": false,
           "properties": {
             "parameterToAssignment": {
@@ -339,7 +406,10 @@
         {
           "type": "object",
           "description": "Replace a variable with a constant parameter.",
-          "required": ["clampVariable", "to"],
+          "required": [
+            "clampVariable",
+            "to"
+          ],
           "additionalProperties": false,
           "properties": {
             "clampVariable": {
@@ -353,7 +423,10 @@
         {
           "type": "object",
           "description": "Add a parameter.",
-          "required": ["addParameter", "value"],
+          "required": [
+            "addParameter",
+            "value"
+          ],
           "additionalProperties": false,
           "properties": {
             "addParameter": {
@@ -367,7 +440,10 @@
         {
           "type": "object",
           "description": "Replace a model data array with an expression over the analysis' `data` columns, e.g. another light spectrum. The expression must give as many values as the data it replaces.",
-          "required": ["setData", "to"],
+          "required": [
+            "setData",
+            "to"
+          ],
           "additionalProperties": false,
           "properties": {
             "setData": {
@@ -385,7 +461,10 @@
         {
           "type": "object",
           "description": "Integrate and report at `tEval`.",
-          "required": ["kind", "tEval"],
+          "required": [
+            "kind",
+            "tEval"
+          ],
           "additionalProperties": false,
           "properties": {
             "kind": {
@@ -411,7 +490,10 @@
         {
           "type": "object",
           "description": "Hold each step's parameter values for its duration.",
-          "required": ["kind", "steps"],
+          "required": [
+            "kind",
+            "steps"
+          ],
           "additionalProperties": false,
           "properties": {
             "kind": {
@@ -448,7 +530,9 @@
         {
           "type": "object",
           "description": "Integrate to dx/dt ≈ 0; for a steady-state model, evaluate it.",
-          "required": ["kind"],
+          "required": [
+            "kind"
+          ],
           "additionalProperties": false,
           "properties": {
             "kind": {
@@ -473,8 +557,10 @@
     },
     "stage": {
       "type": "object",
-      "description": "One recorded phase of a chain; its output times count on from the last.",
-      "required": ["simulate"],
+      "description": "One recorded phase of a chain; it integrates on its own clock from 0 and its output times count on from the previous stage's end.",
+      "required": [
+        "simulate"
+      ],
       "additionalProperties": false,
       "properties": {
         "edits": {
@@ -536,7 +622,7 @@
             "$ref": "#/$defs/stage"
           },
           "minItems": 1,
-          "description": "Replaces `simulate` with a chain of phases."
+          "description": "Replaces `simulate` with a chain of phases, each starting from the previous one's final state. Every stage is recorded and returned, concatenated in order. Each stage integrates on its own clock from 0 (a right-hand side using `time` sees local time); only its output times are shifted by the sum of the previous stages' ends. At a boundary the earlier stage's end row, evaluated before the next stage's edits, is kept and the later stage's first row is dropped. A `from` parent's rows are not part of the result (ADR 0016)."
         },
         "allowFailure": {
           "type": "boolean",
@@ -552,7 +638,9 @@
       "dependentSchemas": {
         "from": {
           "not": {
-            "required": ["edits"]
+            "required": [
+              "edits"
+            ]
           },
           "description": "Continuing needs the same model structure: no `edits` with `from` (ADR 0016)."
         }
@@ -561,7 +649,10 @@
     "scan": {
       "type": "object",
       "description": "One run per row of scanned values, as MxlPy's `scan.steady_state` / `scan.time_course`; gives the table `<name>.x`, `<name>.index` and `<name>.<column>`.",
-      "required": ["over", "columns"],
+      "required": [
+        "over",
+        "columns"
+      ],
       "additionalProperties": false,
       "properties": {
         "from": {
@@ -615,7 +706,10 @@
             {
               "type": "object",
               "description": "Integrate and report at `tEval`.",
-              "required": ["kind", "tEval"],
+              "required": [
+                "kind",
+                "tEval"
+              ],
               "additionalProperties": false,
               "properties": {
                 "kind": {
@@ -634,7 +728,9 @@
             {
               "type": "object",
               "description": "Integrate to dx/dt ≈ 0; for a steady-state model, evaluate it.",
-              "required": ["kind"],
+              "required": [
+                "kind"
+              ],
               "additionalProperties": false,
               "properties": {
                 "kind": {
@@ -664,7 +760,9 @@
       "dependentSchemas": {
         "from": {
           "not": {
-            "required": ["edits"]
+            "required": [
+              "edits"
+            ]
           },
           "description": "Continuing needs the same model structure: no `edits` with `from` (ADR 0016)."
         }
@@ -673,7 +771,11 @@
     "mca": {
       "type": "object",
       "description": "Metabolic control analysis by central differences, as MxlPy's `mca`; gives the table `<name>.x` (index into `wrt`) and `<name>.<output>`.",
-      "required": ["type", "wrt", "outputs"],
+      "required": [
+        "type",
+        "wrt",
+        "outputs"
+      ],
       "additionalProperties": false,
       "properties": {
         "type": {
@@ -711,7 +813,10 @@
           "description": "Relative central-difference step (default 1e-4)."
         },
         "at": {
-          "enum": ["initial", "steadyState"],
+          "enum": [
+            "initial",
+            "steadyState"
+          ],
           "description": "Elasticities only: the state they are evaluated at (default initial)."
         },
         "set": {
@@ -767,7 +872,10 @@
     },
     "opSpec": {
       "type": "object",
-      "required": ["op", "as"],
+      "required": [
+        "op",
+        "as"
+      ],
       "additionalProperties": true,
       "description": "One step of per-scenario data handling. `op: \"column\"` adds the column `as` from `expr`; any other `op` is a named op (README: Named ops) taking its own arguments.",
       "properties": {
@@ -797,13 +905,18 @@
         }
       },
       "then": {
-        "required": ["expr"]
+        "required": [
+          "expr"
+        ]
       }
     },
     "collect": {
       "type": "object",
       "description": "Values collected across scenarios into the table `<name>.x`, `<name>.<column>`.",
-      "required": ["x", "columns"],
+      "required": [
+        "x",
+        "columns"
+      ],
       "additionalProperties": false,
       "properties": {
         "x": {
@@ -826,7 +939,9 @@
     },
     "lineSeries": {
       "type": "object",
-      "required": ["of"],
+      "required": [
+        "of"
+      ],
       "additionalProperties": false,
       "properties": {
         "of": {
@@ -839,10 +954,16 @@
           "type": "string"
         },
         "axis": {
-          "enum": ["left", "right"]
+          "enum": [
+            "left",
+            "right"
+          ]
         },
         "style": {
-          "enum": ["line", "markers"]
+          "enum": [
+            "line",
+            "markers"
+          ]
         },
         "err": {
           "$ref": "#/$defs/expression",
@@ -854,7 +975,11 @@
       "oneOf": [
         {
           "type": "object",
-          "required": ["type", "x", "y"],
+          "required": [
+            "type",
+            "x",
+            "y"
+          ],
           "additionalProperties": false,
           "properties": {
             "type": {
@@ -913,7 +1038,10 @@
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["from", "to"],
+                "required": [
+                  "from",
+                  "to"
+                ],
                 "additionalProperties": false,
                 "properties": {
                   "from": {
@@ -930,7 +1058,10 @@
         },
         {
           "type": "object",
-          "required": ["type", "series"],
+          "required": [
+            "type",
+            "series"
+          ],
           "additionalProperties": false,
           "properties": {
             "type": {
@@ -943,7 +1074,10 @@
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["x", "y"],
+                "required": [
+                  "x",
+                  "y"
+                ],
                 "additionalProperties": false,
                 "properties": {
                   "x": {
@@ -981,7 +1115,11 @@
         },
         {
           "type": "object",
-          "required": ["type", "categories", "stacks"],
+          "required": [
+            "type",
+            "categories",
+            "stacks"
+          ],
           "additionalProperties": false,
           "properties": {
             "type": {
@@ -1000,7 +1138,10 @@
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["label", "of"],
+                "required": [
+                  "label",
+                  "of"
+                ],
                 "additionalProperties": false,
                 "properties": {
                   "label": {
@@ -1031,7 +1172,12 @@
         },
         {
           "type": "object",
-          "required": ["type", "rows", "columns", "z"],
+          "required": [
+            "type",
+            "rows",
+            "columns",
+            "z"
+          ],
           "additionalProperties": false,
           "properties": {
             "type": {
@@ -1069,7 +1215,10 @@
     "goldenSeries": {
       "type": "object",
       "description": "A series checked against stored reference values.",
-      "required": ["x", "y"],
+      "required": [
+        "x",
+        "y"
+      ],
       "additionalProperties": false,
       "properties": {
         "x": {
@@ -1092,7 +1241,9 @@
     "analysis": {
       "type": "object",
       "description": "One figure or experiment: simulations, data handling, plots and checks.",
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -1147,7 +1298,10 @@
         "exportTolerances": {
           "type": "object",
           "description": "Hint for MxlPy exports: tolerances where they need to differ from `rtol`/`atol`.",
-          "required": ["rtol", "atol"],
+          "required": [
+            "rtol",
+            "atol"
+          ],
           "additionalProperties": false,
           "properties": {
             "rtol": {
@@ -1254,10 +1408,14 @@
                   "not": {
                     "anyOf": [
                       {
-                        "required": ["removeReaction"]
+                        "required": [
+                          "removeReaction"
+                        ]
                       },
                       {
-                        "required": ["clampVariable"]
+                        "required": [
+                          "clampVariable"
+                        ]
                       }
                     ]
                   }
@@ -1281,10 +1439,14 @@
                   "not": {
                     "anyOf": [
                       {
-                        "required": ["removeReaction"]
+                        "required": [
+                          "removeReaction"
+                        ]
                       },
                       {
-                        "required": ["clampVariable"]
+                        "required": [
+                          "clampVariable"
+                        ]
                       }
                     ]
                   }
@@ -1306,10 +1468,14 @@
                   "not": {
                     "anyOf": [
                       {
-                        "required": ["removeReaction"]
+                        "required": [
+                          "removeReaction"
+                        ]
                       },
                       {
-                        "required": ["clampVariable"]
+                        "required": [
+                          "clampVariable"
+                        ]
                       }
                     ]
                   }
@@ -1331,7 +1497,9 @@
                   "not": {
                     "anyOf": [
                       {
-                        "required": ["removeReaction"]
+                        "required": [
+                          "removeReaction"
+                        ]
                       }
                     ]
                   }
@@ -1345,7 +1513,9 @@
                         "not": {
                           "anyOf": [
                             {
-                              "required": ["removeReaction"]
+                              "required": [
+                                "removeReaction"
+                              ]
                             }
                           ]
                         }
@@ -1365,7 +1535,9 @@
                   "not": {
                     "anyOf": [
                       {
-                        "required": ["removeReaction"]
+                        "required": [
+                          "removeReaction"
+                        ]
                       }
                     ]
                   }
@@ -1385,7 +1557,9 @@
                   "not": {
                     "anyOf": [
                       {
-                        "required": ["removeReaction"]
+                        "required": [
+                          "removeReaction"
+                        ]
                       }
                     ]
                   }
@@ -1402,9 +1576,56 @@
                   "not": {
                     "anyOf": [
                       {
-                        "required": ["removeReaction"]
+                        "required": [
+                          "removeReaction"
+                        ]
                       }
                     ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "numericSteps": {
+      "description": "A protocol whose step durations are all numbers (spec_version 0.1).",
+      "properties": {
+        "steps": {
+          "items": {
+            "properties": {
+              "duration": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "spec01Rules": {
+      "description": "spec_version 0.1: no expression step durations (they need 0.2).",
+      "properties": {
+        "simulate": {
+          "$ref": "#/$defs/numericSteps"
+        },
+        "scenarios": {
+          "additionalProperties": {
+            "properties": {
+              "simulate": {
+                "$ref": "#/$defs/numericSteps"
+              },
+              "pre": {
+                "items": {
+                  "$ref": "#/$defs/numericSteps"
+                }
+              },
+              "stages": {
+                "items": {
+                  "properties": {
+                    "simulate": {
+                      "$ref": "#/$defs/numericSteps"
+                    }
                   }
                 }
               }
