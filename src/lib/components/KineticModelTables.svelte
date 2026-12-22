@@ -1,7 +1,7 @@
 <!--
  @component
  Read-only reference tables for a model, derived purely from a KineticModelBuilder.
- Four accordions: Parameters, Variables, Derived (assignments), Reactions.
+ Accordions: Variables, Parameters, Derived (assignments), Reactions, Events.
 -->
 <script lang="ts">
   import { Accordion, Math } from "@computational-biology-aachen/design";
@@ -206,6 +206,48 @@
                     display={false}
                   />
                 {/if}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  </Accordion>
+{/if}
+
+{#if model.events.size > 0}
+  <Accordion title="Events">
+    <!-- Focusable so keyboard users can scroll the overflowing table. -->
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div
+      class="table-wrap"
+      role="region"
+      aria-label="Events table"
+      tabindex="0"
+    >
+      <table>
+        <thead>
+          <tr><th>Event</th><th>When</th><th>Assignments</th></tr>
+        </thead>
+        <tbody>
+          {#each model.eventTex() as event (event.id)}
+            <tr>
+              <td>{event.name}</td>
+              <td class="eq">
+                <Math
+                  tex={event.when}
+                  display={false}
+                />
+              </td>
+              <td class="eq">
+                {#each event.assignments as assignment (assignment)}
+                  <div>
+                    <Math
+                      tex={assignment}
+                      display={false}
+                    />
+                  </div>
+                {/each}
               </td>
             </tr>
           {/each}
